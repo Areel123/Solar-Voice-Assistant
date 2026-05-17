@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Agent | Voice Call</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Solar<span>Agent</span></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Call</a>
+            <a href="orders.html">Orders</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="call-section">
+            <div class="call-card">
+                <div class="agent-status">
+                    <div class="status-indicator" id="status-dot"></div>
+                    <span id="status-text">Ready to Connect</span>
+                </div>
+                
+                <div class="visualizer-container">
+                    <div class="visualizer" id="visualizer">
+                        <!-- Pulsing circles or waveform will go here -->
+                        <div class="pulse"></div>
+                    </div>
+                </div>
+
+                <button id="call-btn" class="btn btn-primary btn-large">Start Call</button>
+            </div>
+
+            <div class="transcript-container">
+                <h3>Live Transcript</h3>
+                <div id="transcript" class="transcript-feed">
+                    <div class="message system">Click "Start Call" to begin speaking with our solar expert.</div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your message here..." disabled>
+                    <button id="send-btn" class="btn btn-primary" disabled>Send</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Popup (hidden by default) -->
+        <div id="order-popup" class="order-popup hidden">
+            <div class="order-content">
+                <div class="check-icon">✓</div>
+                <h4>Order Placed!</h4>
+                <p id="order-details">10x Solar Panels - Confirmed</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

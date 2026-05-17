@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Agent | Orders</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Solar<span>Agent</span></div>
+        <div class="nav-links">
+            <a href="index.html">Call</a>
+            <a href="orders.html" class="active">Orders</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>Order Records</h1>
+            <div class="filters">
+                <input type="text" placeholder="Search orders..." class="input-search">
+                <select class="select-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="confirmed">Confirmed</option>
+                    <option value="pending">Pending</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody">
+                    <!-- Sample Data -->
+                    <tr>
+                        <td>#ORD-1234</td>
+                        <td>John Doe</td>
+                        <td>Solar Panel X1</td>
+                        <td>May 11, 2026</td>
+                        <td><span class="badge confirmed">Confirmed</span></td>
+                        <td><button class="btn btn-small">View Transcript</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
