@@ -25,31 +25,63 @@
         <div class="stats-grid">
             <div class="stat-card">
                 <span class="stat-label">Total Calls</span>
-                <span class="stat-value">1,284</span>
+                <span class="stat-value" id="total-calls">—</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Total Orders</span>
-                <span class="stat-value">342</span>
+                <span class="stat-value" id="total-orders">—</span>
             </div>
             <div class="stat-card">
                 <span class="stat-label">Conversion Rate</span>
-                <span class="stat-value">26.6%</span>
-            </div>
-            <div class="stat-card">
-                <span class="stat-label">Avg. Call Duration</span>
-                <span class="stat-value">4m 12s</span>
+                <span class="stat-value" id="conversion-rate">—</span>
             </div>
         </div>
 
-        <div class="chart-placeholder">
-            <h3>Recent Activity</h3>
-            <div class="mock-chart">
-                <!-- Chart will go here -->
-                <p>Activity Chart (Placeholder)</p>
+        <div class="chart-placeholder" style="margin-top:2rem;">
+            <h3>Recent Orders</h3>
+            <div id="recent-orders" style="margin-top:1rem;">
+                <p style="color:#888;">Loading...</p>
             </div>
         </div>
     </main>
 
-    <script src="js/main.js"></script>
+    <script>
+        async function loadDashboard() {
+            try {
+                const res  = await fetch('/api/dashboard');
+                const data = await res.json();
+
+                document.getElementById('total-calls').textContent    = data.total_calls;
+                document.getElementById('total-orders').textContent   = data.total_orders;
+                document.getElementById('conversion-rate').textContent = data.conversion_rate + '%';
+
+                const container = document.getElementById('recent-orders');
+                if (!data.recent_orders.length) {
+                    container.innerHTML = '<p style="color:#888;">No orders yet.</p>';
+                    return;
+                }
+                container.innerHTML = `
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Customer</th><th>Product</th><th>Status</th><th>Date</th></tr>
+                        </thead>
+                        <tbody>
+                            ${data.recent_orders.map(o => `
+                                <tr>
+                                    <td>${o.customer_name}</td>
+                                    <td>${o.product}</td>
+                                    <td><span class="badge ${o.status}">${o.status}</span></td>
+                                    <td>${o.created_at}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (e) {
+                document.getElementById('recent-orders').innerHTML = '<p style="color:#e55;">Failed to load dashboard.</p>';
+            }
+        }
+        loadDashboard();
+    </script>
 </body>
 </html>
